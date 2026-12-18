@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: http://localhost:8082/api/reportes?desde=2026-12-15&hasta=2026-12-31&cliente=1
+method: GET
+queryParams:
+  desde: 2026-12-15
+  hasta: 2026-12-31
+  cliente: "1"
+order: 1000

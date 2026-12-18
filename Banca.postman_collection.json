@@ -1,0 +1,596 @@
+{
+  "info": {
+    "name": "Banca API",
+    "description": "Peticiones para validar clientes, cuentas, movimientos y reportes. Ejecuta Crear cliente antes de Crear cuenta; usa los datos de prueba o ajusta variables según el entorno.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "host",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "cuentasHost",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "clienteId",
+      "value": "1"
+    },
+    {
+      "key": "numeroCuenta",
+      "value": "585545"
+    },
+    {
+      "key": "movimientoId",
+      "value": "1"
+    },
+    {
+      "key": "identificacion",
+      "value": "CC-POSTMAN"
+    }
+  ],
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Crear cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/clientes",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "clientes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\":\"Yoner Silva\",\"genero\":\"M\",\"edad\":25,\"identificacion\":\"{{identificacion}}\",\"direccion\":\"Cúcuta, Colombia\",\"telefono\":\"3000000000\",\"contrasena\":\"Prueba123\",\"estado\":true,\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"identificacion\", \"CC-\" + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cliente creado\", () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"clienteId\", String(data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/clientes",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "clientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/clientes/{{clienteId}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "{{clienteId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/clientes/{{clienteId}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "{{clienteId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\":\"Yoner Silva\",\"genero\":\"M\",\"edad\":26,\"identificacion\":\"{{identificacion}}\",\"direccion\":\"Cúcuta, Colombia\",\"telefono\":\"3000000000\",\"contrasena\":\"Prueba123\",\"estado\":true,\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cambiar estado cliente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/clientes/{{clienteId}}/estado",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "{{clienteId}}",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"estado\":true,\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuentas",
+      "item": [
+        {
+          "name": "Crear cuenta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cuentasHost}}/api/cuentas",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "cuentas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoCuenta\":\"Ahorros\",\"saldoInicial\":10000,\"estado\":true,\"clienteId\":\"{{clienteId}}\",\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"numeroCuenta\", String(Date.now()).slice(-8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cuenta creada\", () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"numeroCuenta\", String(data.numeroCuenta));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar cuentas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cuentasHost}}/api/cuentas",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "cuentas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener cuenta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cuentasHost}}/api/cuentas/{{numeroCuenta}}",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "cuentas",
+                "{{numeroCuenta}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cuentasHost}}/api/cuentas/{{numeroCuenta}}",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "cuentas",
+                "{{numeroCuenta}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoCuenta\":\"Ahorros\",\"saldoInicial\":10000,\"estado\":true,\"clienteId\":\"{{clienteId}}\",\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cambiar estado cuenta",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cuentasHost}}/api/cuentas/{{numeroCuenta}}/estado",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "cuentas",
+                "{{numeroCuenta}}",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"estado\":true,\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movimientos",
+      "item": [
+        {
+          "name": "Registrar depósito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cuentasHost}}/api/movimientos",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoMovimiento\":\"DEPOSITO\",\"valor\":600,\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Movimiento creado\", () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.collectionVariables.set(\"movimientoId\", String(data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar retiro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cuentasHost}}/api/movimientos",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoMovimiento\":\"RETIRO\",\"valor\":200,\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Retiro registrado\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar movimientos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cuentasHost}}/api/movimientos",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener movimiento",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cuentasHost}}/api/movimientos/{{movimientoId}}",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "movimientos",
+                "{{movimientoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar movimiento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cuentasHost}}/api/movimientos/{{movimientoId}}",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "movimientos",
+                "{{movimientoId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoMovimiento\":\"DEPOSITO\",\"valor\":500,\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tipo de movimiento inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{cuentasHost}}/api/movimientos",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoMovimiento\":\"HOLA\",\"valor\":100,\"usuario\":\"Postman\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Tipo inválido devuelve 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reportes",
+      "item": [
+        {
+          "name": "Estado de cuenta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{cuentasHost}}/api/reportes?desde=2026-01-01&hasta=2026-12-31&cliente={{clienteId}}",
+              "host": [
+                "{{cuentasHost}}"
+              ],
+              "path": [
+                "api",
+                "reportes?desde=2026-01-01&hasta=2026-12-31&cliente={{clienteId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Limpieza",
+      "item": [
+        {
+          "name": "Eliminar cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/clientes/{{clienteId}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "{{clienteId}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

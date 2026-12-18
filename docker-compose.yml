@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: banking
+      POSTGRES_USER: banking
+      POSTGRES_PASSWORD: banking
+    ports: ["5432:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./BaseDatos.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U banking -d banking"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: banking
+      RABBITMQ_DEFAULT_PASS: banking
+    ports: ["5672:5672", "15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  clientes-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args: { SERVICE: clientes-service }
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/banking
+      DB_USER: banking
+      DB_PASSWORD: banking
+      RABBIT_HOST: rabbitmq
+      RABBIT_USER: banking
+      RABBIT_PASSWORD: banking
+      DDL_AUTO: update
+      SERVER_PORT: 8081
+    restart: unless-stopped
+    ports: ["8081:8081"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+  cuentas-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args: { SERVICE: cuentas-service }
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/banking
+      DB_USER: banking
+      DB_PASSWORD: banking
+      RABBIT_HOST: rabbitmq
+      RABBIT_USER: banking
+      RABBIT_PASSWORD: banking
+      DDL_AUTO: update
+      SERVER_PORT: 8082
+    restart: unless-stopped
+    ports: ["8082:8082"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+volumes:
+  postgres_data:

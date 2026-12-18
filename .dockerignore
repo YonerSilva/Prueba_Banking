@@ -1,0 +1,9 @@
+**/target
+.git
+.settings
+.project
+.classpath
+.vscode
+.idea
+*.log
+prueba-tecnica-banca.zip

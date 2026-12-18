@@ -1,0 +1,28 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/api/clientes
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"nombre\": \"Robin Silva\",\r
+
+    \    \"genero\": \"M\",\r
+
+    \    \"edad\": \"31\",\r
+
+    \    \"identificacion\": \"1000000000\",\r
+
+    \    \"direccion\": \"Cucuta, Colombia\",\r
+
+    \    \"telefono\": \"3003451770\",\r
+
+    \    \"contrasena\": \"robin123\",\r
+
+    \    \"estado\": true,\r
+
+    \    \"usuario\": \"Yoner Silva\"\r
+
+    }"
+order: 811

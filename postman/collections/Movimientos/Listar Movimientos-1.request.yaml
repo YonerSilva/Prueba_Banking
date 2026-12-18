@@ -1,0 +1,6 @@
+$kind: http-request
+name: Listar Movimientos
+description: ""
+url: http://localhost:8082/api/movimientos
+method: GET
+order: 2000

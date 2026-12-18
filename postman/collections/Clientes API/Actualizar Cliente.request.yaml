@@ -1,0 +1,28 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/api/clientes/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"nombre\": \"Yoner Arbey Silva Leal\",\r
+
+    \    \"genero\": \"M\",\r
+
+    \    \"edad\": \"25\",\r
+
+    \    \"identificacion\": \"1004842818\",\r
+
+    \    \"direccion\": \"Cucuta, Colombia\",\r
+
+    \    \"telefono\": \"3003451770\",\r
+
+    \    \"contrasena\": \"yoner123\",\r
+
+    \    \"estado\": true,\r
+
+    \    \"usuario\": \"Yoner Silva\"\r
+
+    }"
+order: 977

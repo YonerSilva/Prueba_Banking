@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/api/clientes/1/estado
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"estado\": true,\r
+
+    \    \"usuario\": \"Yoner\"\r
+
+    }"
+order: 1000

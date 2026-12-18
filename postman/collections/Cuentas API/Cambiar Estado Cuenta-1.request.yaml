@@ -1,0 +1,15 @@
+$kind: http-request
+name: Cambiar Estado Cuenta
+description: ""
+url: http://localhost:8082/api/cuentas/585545/estado
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"estado\": true,\r
+
+    \    \"usuario\": \"Yoner Silva Leal\"\r
+
+    }"
+order: 5000

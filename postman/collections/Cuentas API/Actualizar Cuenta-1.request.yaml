@@ -1,0 +1,23 @@
+$kind: http-request
+name: Actualizar Cuenta
+description: ""
+url: http://localhost:8082/api/cuentas/585545
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"numeroCuenta\": 585545,\r
+
+    \    \"tipoCuenta\": \"Ahorros\",\r
+
+    \    \"saldoInicial\": 20000.0,\r
+
+    \    \"estado\": true,\r
+
+    \    \"clienteId\": 1,\r
+
+    \    \"usuario\": \"Yoner Silva\"\r
+
+    }"
+order: 4000

@@ -1,0 +1,6 @@
+$kind: http-request
+name: Buscar Movimiento
+description: ""
+url: http://localhost:8082/api/movimientos/1
+method: GET
+order: 1638

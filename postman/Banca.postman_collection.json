@@ -1,0 +1,271 @@
+{
+  "info": {
+    "name": "Banca - CRUD Clientes, Cuentas y Movimientos",
+    "description": "Ejecutar en orden: crea primero el cliente y luego la cuenta; las respuestas guardan sus IDs como variables de colección.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "clientesUrl",
+      "value": "http://localhost:8081/api"
+    },
+    {
+      "key": "cuentasUrl",
+      "value": "http://localhost:8082/api"
+    },
+    {
+      "key": "clienteId",
+      "value": "1"
+    },
+    {
+      "key": "numeroCuenta",
+      "value": "478758"
+    },
+    {
+      "key": "movimientoId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Clientes - Crear",
+      "request": {
+        "method": "POST",
+        "url": "{{clientesUrl}}/clientes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Yoner Silva\",\"genero\":\"M\",\"edad\":25,\"identificacion\":\"{{$guid}}\",\"direccion\":\"Cúcuta, Colombia\",\"telefono\":\"999999999\",\"contrasena\":\"1234567890\",\"estado\":true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cliente creado\", () => pm.response.to.have.status(201));",
+              "const cliente = pm.response.json();",
+              "pm.collectionVariables.set(\"clienteId\", cliente.clienteid);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes - Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{clientesUrl}}/clientes"
+      }
+    },
+    {
+      "name": "Clientes - Obtener por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{clientesUrl}}/clientes/{{clienteId}}"
+      }
+    },
+    {
+      "name": "Clientes - Actualizar",
+      "request": {
+        "method": "PUT",
+        "url": "{{clientesUrl}}/clientes/{{clienteId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Yoner Silva Actualizado\",\"genero\":\"M\",\"edad\":26,\"identificacion\":\"{{$guid}}\",\"direccion\":\"Cúcuta, Colombia\",\"telefono\":\"999999999\",\"contrasena\":\"1234567890\",\"estado\":true}"
+        }
+      }
+    },
+    {
+      "name": "Clientes - Cambiar estado",
+      "request": {
+        "method": "PATCH",
+        "url": "{{clientesUrl}}/clientes/{{clienteId}}/estado",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"estado\":false}"
+        }
+      }
+    },
+    {
+      "name": "Cuentas - Crear",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentasUrl}}/cuentas",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoCuenta\":\"Ahorros\",\"saldoInicial\":2000,\"estado\":true,\"clienteId\":\"{{clienteId}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"numeroCuenta\", String(Date.now()).slice(-8));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cuenta creada\", () => pm.response.to.have.status(201));",
+              "const cuenta = pm.response.json();",
+              "pm.collectionVariables.set(\"numeroCuenta\", cuenta.numeroCuenta);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuentas - Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentasUrl}}/cuentas"
+      }
+    },
+    {
+      "name": "Cuentas - Obtener por número",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentasUrl}}/cuentas/{{numeroCuenta}}"
+      }
+    },
+    {
+      "name": "Cuentas - Actualizar",
+      "request": {
+        "method": "PUT",
+        "url": "{{cuentasUrl}}/cuentas/{{numeroCuenta}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoCuenta\":\"Corriente\",\"saldoInicial\":2000,\"estado\":true,\"clienteId\":\"{{clienteId}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Cuentas - Cambiar estado",
+      "request": {
+        "method": "PATCH",
+        "url": "{{cuentasUrl}}/cuentas/{{numeroCuenta}}/estado",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"estado\":true}"
+        }
+      }
+    },
+    {
+      "name": "Movimientos - Registrar depósito",
+      "request": {
+        "method": "POST",
+        "url": "{{cuentasUrl}}/movimientos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoMovimiento\":\"DEPOSITO\",\"valor\":600}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Movimiento registrado\", () => pm.response.to.have.status(201));",
+              "const movimiento = pm.response.json();",
+              "pm.collectionVariables.set(\"movimientoId\", movimiento.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movimientos - Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentasUrl}}/movimientos"
+      }
+    },
+    {
+      "name": "Movimientos - Obtener por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentasUrl}}/movimientos/{{movimientoId}}"
+      }
+    },
+    {
+      "name": "Movimientos - Actualizar",
+      "request": {
+        "method": "PUT",
+        "url": "{{cuentasUrl}}/movimientos/{{movimientoId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"numeroCuenta\":\"{{numeroCuenta}}\",\"tipoMovimiento\":\"DEPOSITO corregido\",\"valor\":500}"
+        }
+      }
+    },
+    {
+      "name": "Reporte - Estado de cuenta",
+      "request": {
+        "method": "GET",
+        "url": "{{cuentasUrl}}/reportes?desde=2026-01-01&hasta=2026-12-31&cliente={{clienteId}}"
+      }
+    },
+    {
+      "name": "Clientes - Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "{{clientesUrl}}/clientes/{{clienteId}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8082/api/movimientos
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"numeroCuenta\": 585545,\r
+
+    \    \"tipoMovimiento\": \"DEPOSITO\",\r
+
+    \    \"valor\": 50000,\r
+
+    \    \"usuario\": \"Yoner Silva\"\r
+
+    }"
+order: 1000
